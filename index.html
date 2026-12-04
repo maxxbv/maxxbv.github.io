@@ -205,6 +205,7 @@ footer{border-top:1px solid #ffffff12}
 .tablist button{min-height:2.75rem}
 @media(max-width:860px){header nav a[href="#projeto"]{display:inline-flex;align-items:center;min-height:2.75rem}}
 @media(max-width:480px){header nav a[href="#projeto"]{display:none}.tablist button{padding-inline:.65rem}}
+.outage-case{margin-top:1.35rem}.outage-preview .chain{display:grid;gap:.55rem}.outage-preview .n{opacity:1;animation:none;transform:none}
 </style>
 </head>
 <body>
@@ -270,7 +271,7 @@ footer{border-top:1px solid #ffffff12}
 </section>
 
 <section class="section wrap" id="projeto" aria-labelledby="proj-t">
-<div class="head"><h2 id="proj-t">Projeto em destaque</h2><p>Um projeto contado do início ao fim: o problema, como construí e o que já funciona.</p></div>
+<div class="head"><h2 id="proj-t">Projetos</h2></div>
 <article class="case">
 <div class="case-top">
 <div class="case-copy">
@@ -331,6 +332,26 @@ footer{border-top:1px solid #ffffff12}
 </div>
 <div class="case-resources"><a href="https://github.com/maxxbv/OmadaPanel">Código no GitHub ↗</a></div>
 </details>
+</article>
+<article class="case outage-case" aria-labelledby="outage-titulo">
+<div class="case-top">
+<div class="case-copy">
+<span class="tag plan">Em breve</span>
+<h3 id="outage-titulo">Global IT Outage Monitor</h3>
+<p>Dashboard em desenvolvimento para acompanhar indisponibilidades de provedores globais e serviços do setor financeiro brasileiro em um só lugar.</p>
+<ul class="pills" aria-label="Recursos do projeto">
+<li>Mapa global</li><li>Histórico de incidentes</li><li>Saúde das fontes</li>
+</ul>
+</div>
+<div class="diagram outage-preview">
+<p>Visão conceitual do dashboard</p>
+<div class="chain">
+<div class="n"><i aria-hidden="true">◉</i><div><b>Mapa global</b><span>Incidentes por país e região</span></div></div>
+<div class="n"><i aria-hidden="true">⇄</i><div><b>Linha do tempo</b><span>Atualizações dos provedores</span></div></div>
+<div class="n"><i aria-hidden="true">▭</i><div><b>Saúde das fontes</b><span>Status e falhas de coleta</span></div></div>
+</div>
+</div>
+</div>
 </article>
 </section>
 
