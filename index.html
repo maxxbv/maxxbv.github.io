@@ -3,234 +3,422 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portfólio profissional de Maurício Conceição — Operações de TI, NOC/RunOps, monitoramento, incidentes e automação.">
-<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Maurício Conceição — Operações de TI: monitoramento, gestão de incidentes, Control-M, IBM Workload Scheduler e automação.">
+<meta name="theme-color" content="#0a0f1c">
 <title>Maurício Conceição — Operações de TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--surface:#111a2e;--surface-2:#17233c;--line:#293957;--ink:#f3f6fc;--muted:#b0bdd2;--accent:#8cc8ff;--accent-strong:#b6dcff;--mint:#8de0c0;--max:1120px}
+:root{color-scheme:dark;--bg:#0a0f1c;--panel:#111a2e;--panel2:#16213a;--line:#26354f;--ink:#f2f6fc;--muted:#a9b8cf;--ice:#8cc8ff;--ok:#5be3a8;--warn:#ffc46b;--bad:#ff7a7a;--max:1120px;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
-body{margin:0;background:radial-gradient(ellipse at 78% 0%,#142746 0,transparent 34rem),var(--bg);color:var(--ink);font:400 1rem/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--accent);text-underline-offset:.24em;text-decoration-thickness:.08em}
-a:hover{color:var(--accent-strong)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:4px;border-radius:.2rem}
-.skip{position:absolute;left:1rem;top:-6rem;padding:.7rem 1rem;background:var(--mint);color:#07131b;z-index:5;font-weight:750}
-.skip:focus{top:1rem}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:radial-gradient(ellipse 60rem 30rem at 85% -5%,#16305a 0,transparent 70%),var(--bg);color:var(--ink);font:400 1.02rem/1.7 var(--body)}
+a{color:var(--ice);text-underline-offset:.22em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ok);outline-offset:3px;border-radius:.3rem}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08;letter-spacing:-.03em;margin:0 0 1rem}
+p{margin:0 0 1rem}
 .wrap{width:min(var(--max),calc(100% - 2.5rem));margin-inline:auto}
-header{position:sticky;top:0;z-index:3;background:#0b1020eF;border-bottom:1px solid #293957b3;backdrop-filter:blur(14px)}
-.bar{min-height:4.4rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem}
-.brand{font-weight:760;letter-spacing:-.025em;color:var(--ink);text-decoration:none}
-nav{display:flex;align-items:center;gap:clamp(.8rem,2.2vw,1.7rem)}
-nav a{color:var(--muted);text-decoration:none;font-size:.93rem}
-nav a:hover,nav a:focus-visible{color:var(--ink)}
-.hero{padding:clamp(4.5rem,11vw,8.6rem) 0 clamp(4rem,8vw,6.5rem);border-bottom:1px solid var(--line)}
-.eyebrow{margin:0 0 1rem;color:var(--accent);font:650 .76rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
-h1,h2,h3,p{margin-top:0}
-h1,h2,h3{line-height:1.08;letter-spacing:-.045em}
-h1{max-width:900px;margin-bottom:1.35rem;font-size:clamp(3.2rem,9.5vw,7.8rem);font-weight:780}
-h1 span{color:var(--accent)}
-.intro{max-width:680px;color:var(--muted);font-size:clamp(1.08rem,2vw,1.28rem);line-height:1.75}
-.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.65rem 1rem;border:1px solid var(--accent);border-radius:.45rem;background:var(--accent);color:#081323;text-decoration:none;font-weight:740;transition:background .15s ease,transform .15s ease}
-.button:hover{background:var(--accent-strong);color:#081323;transform:translateY(-1px)}
-.button.secondary{background:transparent;color:var(--ink);border-color:#526786}
-.button.secondary:hover{background:var(--surface-2)}
-.button.text{background:transparent;color:var(--accent);border-color:transparent;padding-inline:.45rem}
-.section{padding:clamp(4rem,8vw,6rem) 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
-.section-head h2{margin:0;font-size:clamp(2.2rem,5vw,3.7rem)}
-.section-head p{max-width:450px;margin:0;color:var(--muted)}
-.project+.project{margin-top:1.5rem}
-.project{overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(140deg,#142039,#10192a 68%)}
-.project-overview{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
-.project-detail{padding:clamp(1.5rem,4.5vw,3.4rem);border-top:1px solid var(--line)}
-.project-detail>h4{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.12;margin:0 0 1rem;letter-spacing:-.035em}
-.project-copy{padding:clamp(1.5rem,4.5vw,3.4rem)}
-.project h3{font-size:clamp(2.5rem,5vw,4rem);margin:.3rem 0 1rem}
-.project-copy>p:not(.eyebrow){color:var(--muted);max-width:54ch}
-.pills{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1.35rem 0 0;list-style:none}
-.pills li{border:1px solid #334866;background:#0c1526;color:#d8e5f7;padding:.23rem .65rem;border-radius:99px;font-size:.83rem}
-.concept{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.25rem,4vw,3rem);background:radial-gradient(ellipse at 48% 42%,#203c62 0,#111a2c 68%)}
-.concept-label{margin:0 0 1rem;text-align:center;color:#c2d7f1;font-size:.78rem;letter-spacing:.06em}
-.flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7rem}
-.flow-node{min-height:6.7rem;display:grid;place-content:center;text-align:center;border:1px solid #526b8c;border-radius:.65rem;background:#0b1424d9;padding:.8rem}
-.flow-node strong{display:block;font-size:1rem}
-.flow-node span{display:block;margin-top:.25rem;color:var(--muted);font-size:.76rem}
-.flow-arrow{color:var(--mint);font-size:1.3rem}
-.flow-bottom{margin-top:.7rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7rem}
-.flow-bottom .flow-node:first-child{grid-column:1}
-.flow-bottom .flow-node:last-child{grid-column:3}
-.flow-bottom .flow-arrow{grid-column:2;grid-row:1}
-.case-intro{max-width:760px;color:var(--muted);font-size:1.08rem}
-.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2rem}
-.info{padding:1.4rem;border:1px solid var(--line);border-radius:.75rem;background:#111a2ecc}
-.info h5{margin-top:0;line-height:1.2;font-size:1.13rem;letter-spacing:-.015em;margin-bottom:.55rem}
-.info p{color:var(--muted);margin:0}
-.info ul{padding-left:1.15rem;margin:.7rem 0 0;color:var(--muted)}
-.info li+li{margin-top:.28rem}
-.status-label{display:inline-block;margin-bottom:.65rem;padding:.14rem .55rem;border-radius:99px;font:650 .72rem/1.55 ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
-.status-label.done{background:#12362f;color:var(--mint)}
-.status-label.planned{background:#342a16;color:#ffd88c}
-.case-links{display:flex;flex-wrap:wrap;gap:1.1rem;margin-top:1.8rem}
-.case-links a{font-weight:680}
-.note{padding:.95rem 1rem;border-left:3px solid var(--accent);background:#111a2ecc;color:var(--muted);border-radius:0 .45rem .45rem 0}
-footer{border-top:1px solid var(--line);color:var(--muted)}
-.foot{min-height:5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0}
+.skip{position:absolute;left:1rem;top:-6rem;background:var(--ok);color:#06140e;padding:.6rem 1rem;font-weight:600;z-index:9}
+.skip:focus{top:1rem}
+header{position:sticky;top:0;z-index:5;background:#0a0f1cee;backdrop-filter:blur(12px);border-bottom:1px solid #26354f99}
+.bar{min-height:4.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font:800 1.1rem var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;align-items:center;gap:clamp(.8rem,2vw,1.6rem)}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:.3rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--ice)}
+nav a.cta{color:#06140e;background:var(--ok);padding:.45rem .9rem;border-radius:.4rem;font-weight:600;border:0}
+nav a.cta:hover{background:#8ff0c6}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.6rem 1.15rem;border-radius:.45rem;border:1px solid var(--ice);background:var(--ice);color:#07121f;font-weight:600;text-decoration:none;cursor:pointer;font-family:var(--body);font-size:1rem;transition:transform .15s,background .15s}
+.btn:hover{background:#b6dcff;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#53698a}
+.btn.ghost:hover{background:var(--panel2)}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(3rem,6vw,5rem)}
+.hero h1{font-size:clamp(2.5rem,6vw,4.7rem);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--ice),var(--ok));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.2rem);max-width:56ch}
+.hero .row{margin-top:1.6rem}
+.hero>div:first-child>*{animation:rise .7s both}
+.hero>div:first-child>*:nth-child(2){animation-delay:.1s}.hero>div:first-child>*:nth-child(3){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* console */
+.console{background:linear-gradient(160deg,#131f38,#0d1426);border:1px solid var(--line);border-radius:1rem;box-shadow:0 30px 80px -30px #000;overflow:hidden}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.c-top b{color:var(--ink);font-weight:600}
+.svc{list-style:none;margin:0;padding:.4rem 0}
+.svc li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1.1rem;border-bottom:1px solid #1d2b45}
+.svc li:last-child{border:0}
+.svc small{display:block;color:var(--muted);font-size:.78rem}
+.st{font:500 .78rem var(--mono);display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}
+.st::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #5be3a866;animation:pulse 2.4s infinite}
+.st.warn{color:var(--warn)}.st.warn::before{background:var(--warn);animation-duration:1s}
+.st.ok{color:var(--ok)}
+@keyframes pulse{70%{box-shadow:0 0 0 .55rem transparent}}
+.log{margin:0;padding:.9rem 1.1rem;background:#080c17;border-top:1px solid var(--line);font:500 .78rem/1.65 var(--mono);color:#9fb4d3;min-height:7.6rem}
+.log .t{color:#5f7596}.log .w{color:var(--warn)}.log .g{color:var(--ok)}
+.c-foot{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.8rem 1.1rem;border-top:1px solid var(--line)}
+.c-foot span{color:var(--muted);font-size:.78rem}
+.c-foot .btn{min-height:2.3rem;padding:.3rem .85rem;font-size:.88rem}
+
+/* sections */
+.section{padding:clamp(3.5rem,7vw,5.5rem) 0;border-top:1px solid var(--line)}
+.head{max-width:720px;margin-bottom:2.2rem}
+.head h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.head p{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1.5rem}
+.card h3{font-size:1.25rem;margin-bottom:.5rem}
+.card p{color:var(--muted);margin:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.about p{color:var(--muted)}
+.principles{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.principles li{padding:1rem 1.2rem;border-left:3px solid var(--ok);background:var(--panel);border-radius:0 .6rem .6rem 0}
+.principles strong{display:block;font-family:var(--display);font-size:1.1rem;letter-spacing:-.02em}
+.principles span{color:var(--muted);font-size:.95rem}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.services .card{display:flex;gap:1rem}
+.ico{flex:none;width:2.6rem;height:2.6rem;border-radius:.6rem;background:var(--panel2);display:grid;place-items:center;color:var(--ice);font-size:1.25rem}
+
+/* case */
+.case{border:1px solid var(--line);border-radius:1.1rem;overflow:hidden;background:linear-gradient(145deg,#142039,#0f1829 70%)}
+.case-top{display:grid;grid-template-columns:1.05fr .95fr}
+.case-copy{padding:clamp(1.5rem,4vw,3rem)}
+.case-copy h3{font-size:clamp(2.2rem,4.5vw,3.4rem);margin:.2rem 0 1rem}
+.case-copy p{color:var(--muted);max-width:54ch}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1.2rem 0}
+.pills li{border:1px solid #38506f;background:#0c1526;padding:.2rem .7rem;border-radius:99px;font-size:.84rem;color:#d8e5f7}
+.diagram{display:grid;place-content:center;padding:clamp(1.2rem,3vw,2.5rem);background:radial-gradient(ellipse at 50% 45%,#21406a 0,#0f192b 70%)}
+.diagram p{text-align:center;font-size:.78rem;color:#c2d7f1;margin-bottom:1rem}
+.flow{display:grid;grid-template-columns:1fr 2rem 1fr;gap:.5rem;align-items:center}
+.node{border:1px solid #56709393;border-radius:.6rem;background:#0b1424e0;padding:.8rem .5rem;text-align:center;min-height:5.6rem;display:grid;place-content:center}
+.node b{font-size:.95rem}.node span{color:var(--muted);font-size:.74rem}
+.arrow{position:relative;height:2px;background:#3a5276;overflow:hidden;border-radius:2px}
+.arrow::after{content:"";position:absolute;inset:0 auto 0 -40%;width:40%;background:var(--ok);animation:flow 1.8s linear infinite}
+.flow .down{grid-column:1/-1;height:1.6rem;width:2px;margin:0 auto}
+.flow .down::after{inset:-40% 0 auto 0;width:auto;height:40%;animation-name:flowv}
+@keyframes flow{to{left:100%}}@keyframes flowv{to{top:100%}}
+.tabs{border-top:1px solid var(--line)}
+.tablist{display:flex;gap:.3rem;padding:.8rem clamp(1.2rem,4vw,3rem) 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tablist button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 1rem var(--body);padding:.7rem 1.1rem;cursor:pointer}
+.tablist button[aria-selected=true]{color:var(--ink);border-color:var(--ok)}
+.tablist button:hover{color:var(--ink)}
+.panel{padding:clamp(1.5rem,4vw,3rem)}
+.panel[hidden]{display:none}
+.panel h4{font-size:clamp(1.5rem,3vw,2.2rem)}
+.panel>p{color:var(--muted);max-width:70ch}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.4rem}
+.info{border:1px solid var(--line);border-radius:.7rem;padding:1.2rem;background:#111a2ecc}
+.info h5{font:600 1.05rem var(--display);margin:0 0 .5rem}
+.info p,.info ul{color:var(--muted);margin:0}
+.info ul{padding-left:1.1rem}.info li+li{margin-top:.25rem}
+.tag{display:inline-block;margin-bottom:.6rem;padding:.1rem .6rem;border-radius:99px;font:500 .74rem var(--mono)}
+.tag.done{background:#12362f;color:var(--ok)}.tag.plan{background:#342a16;color:var(--warn)}
+.note{margin:1.2rem 0 0;padding:.8rem 1rem;border-left:3px solid var(--ice);background:#111a2ecc;color:var(--muted);font-size:.92rem;border-radius:0 .4rem .4rem 0}
+
+/* contact */
+.contact{text-align:center;background:linear-gradient(160deg,#14284a,#0f1a30);border:1px solid var(--line);border-radius:1.2rem;padding:clamp(2.5rem,6vw,4.5rem) 1.5rem}
+.contact h2{font-size:clamp(2rem,5vw,3.4rem)}
+.contact p{color:var(--muted);max-width:52ch;margin:0 auto 1.6rem}
+.contact .row{justify-content:center}
+footer{margin-top:4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem 0}
 .foot p{margin:0}
-@media(max-width:760px){.wrap{width:min(var(--max),calc(100% - 2rem))}.bar{min-height:4rem}nav{gap:.85rem}nav a{font-size:.85rem}.hero{padding-top:4.3rem}.section-head{display:block}.section-head p{margin-top:.8rem}.project-overview{grid-template-columns:1fr}.concept{min-height:280px}.case-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.bar{align-items:flex-start;flex-direction:column;justify-content:center;gap:.45rem;padding:.72rem 0}.bar nav{width:100%;flex-wrap:wrap;gap:.35rem 1rem}.bar nav a{font-size:.84rem}}
-@media(max-width:420px){.wrap{width:calc(100% - 1.4rem)}.brand{font-size:.9rem}nav{gap:.62rem}nav a{font-size:.79rem}.flow{gap:.4rem}.flow-node{min-height:6rem;padding:.5rem}.flow-node strong{font-size:.88rem}.flow-node span{font-size:.69rem}.flow-arrow{font-size:1rem}.actions .button{width:100%}.foot{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
-[hidden]{display:none!important}
-main{min-height:calc(100vh - 10rem)}
-.hero{border:0}
-#perfil{padding-top:0;padding-bottom:3rem}
-[data-route][aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:.4em}
-.project-detail{padding:0}
-.project-detail summary{padding:1rem clamp(1.5rem,4.5vw,3.4rem);font-weight:730;cursor:pointer;color:var(--accent);background:#10192a}
-.project-detail summary:hover{background:#1a2941}
-.project-detail summary:focus-visible{outline:3px solid var(--mint);outline-offset:-5px}
-.detail-content{padding:1rem clamp(1.5rem,4.5vw,3.4rem) clamp(1.5rem,4.5vw,3.4rem)}
-.detail-content>h4{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.12;margin:0 0 1rem;letter-spacing:-.035em}
-h1,h2{scroll-margin-top:7rem}
+
+#bg{opacity:.55;position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 0,#000 55%,#0006 100%);mask-image:linear-gradient(#000 0,#000 55%,#0006 100%)}
+/* ===== refinamento visual ===== */
+:root{--glow:0 0 0 1px #ffffff0a,0 24px 60px -24px #000c;--grad:linear-gradient(120deg,#8cc8ff,#5be3a8)}
+::selection{background:#5be3a8;color:#06140e}
+body{background:radial-gradient(40rem 28rem at 88% -4%,#1d4a8a66,transparent 70%),radial-gradient(34rem 26rem at -6% 18%,#0f6e5a40,transparent 70%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 0,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0,#000 0,transparent 75%)}
+header{background:#0a0f1c99;border-bottom:1px solid #ffffff12}
+.brand::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.55rem;border-radius:50%;background:var(--grad);box-shadow:0 0 14px #5be3a8aa}
+nav a.cta{background:var(--grad);box-shadow:0 6px 20px -6px #5be3a8aa}
+.btn{border:0;background:var(--grad);color:#06121c;box-shadow:0 10px 28px -10px #5be3a8cc;font-weight:700}
+.btn:hover{background:var(--grad);filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 14px 32px -10px #8cc8ffcc}
+.btn.ghost{background:#ffffff08;color:var(--ink);border:1px solid #ffffff26;box-shadow:none;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:#ffffff14;filter:none;border-color:#8cc8ff88}
+.hero{padding-top:clamp(4rem,9vw,7.5rem)}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.2rem);letter-spacing:-.045em}
+.hero h1 em{background-size:200% 100%;animation:shine 7s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.console{position:relative;border:1px solid transparent;background:linear-gradient(#101a31,#0b1224) padding-box,linear-gradient(140deg,#8cc8ff88,#5be3a844 45%,#26354f) border-box;box-shadow:0 40px 90px -30px #000,0 0 80px -20px #3b82f644}
+.console::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:radial-gradient(20rem 10rem at 100% 0,#8cc8ff22,transparent);pointer-events:none}
+.c-top{background:#ffffff06}
+.c-top b::before{content:"● ● ●";letter-spacing:.2em;font-size:.55rem;margin-right:.7rem;color:#4b5f7f;vertical-align:middle}
+.svc li{transition:background .2s}.svc li:hover{background:#ffffff08}
+.section{border-top:0;position:relative}
+.section::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#8cc8ff40,transparent)}
+.head h2,.about h2{background:linear-gradient(180deg,#fff,#b9cbe6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{position:relative;background:linear-gradient(160deg,#16223d99,#0f1830aa);border:1px solid #ffffff14;backdrop-filter:blur(6px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:#8cc8ff66;box-shadow:0 22px 44px -22px #3b82f6aa}
+.ico{background:linear-gradient(145deg,#1d3a66,#12203a);color:var(--ok);border:1px solid #ffffff1a;box-shadow:inset 0 1px 0 #ffffff22}
+.principles li{border-left:0;position:relative;background:linear-gradient(90deg,#16223d,#111a2e00);border-radius:.7rem;padding-left:1.5rem}
+.principles li::before{content:"";position:absolute;left:0;top:.8rem;bottom:.8rem;width:3px;border-radius:3px;background:var(--grad)}
+.case{border:1px solid transparent;background:linear-gradient(145deg,#142039,#0d1626) padding-box,linear-gradient(150deg,#8cc8ff66,#26354f 40%,#5be3a844) border-box;box-shadow:var(--glow)}
+.case-copy h3{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.diagram{background:radial-gradient(ellipse at 50% 40%,#2a528a 0,#0f192b 72%);position:relative}
+.diagram::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff1c 1px,transparent 1px);background-size:20px 20px;opacity:.5}
+.diagram>*{position:relative}
+.node{background:#0a1224e6;border-color:#8cc8ff44;box-shadow:0 10px 24px -14px #000;transition:transform .25s,border-color .25s}
+.node:hover{transform:translateY(-3px);border-color:var(--ok)}
+.tablist{background:#ffffff05}
+.tablist button{border:0;border-radius:99px;margin-bottom:.8rem;padding:.5rem 1.2rem;transition:background .2s,color .2s}
+.tablist button:hover{background:#ffffff0d}
+.tablist button[aria-selected=true]{background:var(--grad);color:#06121c}
+.panel:not([hidden]){animation:rise .4s both}
+.info{background:#0d1629aa;border-color:#ffffff14}
+.contact{position:relative;overflow:hidden;border:1px solid transparent;background:radial-gradient(30rem 16rem at 50% -10%,#2a5aa088,transparent 70%),linear-gradient(#10203c,#0b1426) padding-box,linear-gradient(140deg,#8cc8ff77,#26354f,#5be3a855) border-box}
+.contact h2{font-size:clamp(2.2rem,5.5vw,3.8rem);letter-spacing:-.045em}
+footer{border-top:1px solid #ffffff12}
+.hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.log{white-space:pre-wrap;overflow-wrap:anywhere;min-height:11rem;font-size:.82rem;padding:1.1rem 1.3rem}
+.svc li{padding:.85rem 1.3rem}.c-top,.c-foot{padding-inline:1.3rem}
+.diagram{padding:clamp(1.5rem,3vw,2.6rem)}
+.chain{display:flex;flex-direction:column;align-items:stretch;max-width:21rem;margin:0 auto;width:100%}
+.n{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;border:1px solid #8cc8ff44;border-radius:.8rem;background:#0a1224ee;box-shadow:0 10px 24px -14px #000;animation:lit 8s ease-in-out infinite;animation-delay:calc(var(--i)*2s)}
+.n i{flex:none;width:2.4rem;height:2.4rem;border-radius:.6rem;display:grid;place-items:center;font-style:normal;color:var(--ok);background:linear-gradient(145deg,#1d3a66,#12203a);border:1px solid #ffffff1a}
+.n b{display:block;font-size:.98rem}.n span{color:var(--muted);font-size:.78rem}
+.mini{margin-left:auto;display:flex;align-items:flex-end;gap:3px;height:1.7rem}
+.mini u{width:5px;border-radius:2px;background:var(--grad);animation:bar 1.6s ease-in-out infinite alternate}
+.mini u:nth-child(2){animation-delay:-.4s}.mini u:nth-child(3){animation-delay:-.9s}.mini u:nth-child(4){animation-delay:-.2s}
+@keyframes bar{from{height:25%}to{height:100%}}
+@keyframes lit{0%,16%{border-color:#5be3a8;box-shadow:0 0 28px -4px #5be3a888;transform:scale(1.03)}30%,100%{border-color:#8cc8ff44;box-shadow:0 10px 24px -14px #000;transform:none}}
+.lk{position:relative;height:1.9rem;width:2px;margin:0 auto;background:#3a5276;overflow:hidden}
+.lk::after{content:"";position:absolute;left:0;right:0;top:-45%;height:45%;background:linear-gradient(transparent,var(--ok));opacity:0;animation:pkt 8s linear infinite;animation-delay:calc(var(--i)*2s + 1.2s)}
+@keyframes pkt{0%{top:-45%;opacity:1}16%{top:100%;opacity:1}17%,100%{top:100%;opacity:0}}
+@media(max-width:860px){.hero,.about,.case-top{grid-template-columns:1fr}.cols,.services,.grid2{grid-template-columns:1fr}nav a:not(.cta){display:none}}
+@media(max-width:480px){.wrap{width:calc(100% - 1.5rem)}.btn{width:100%}.c-foot .btn{width:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.professional-role{font-size:clamp(1.1rem,2.2vw,1.45rem);font-weight:600;color:var(--ink);margin:.15rem 0 .75rem}
+.case-details summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.55rem;padding:.85rem clamp(1.25rem,4vw,3rem);cursor:pointer;list-style:none;color:var(--ink);background:var(--panel2);border-top:1px solid var(--line);font-weight:600}
+.case-details summary::-webkit-details-marker{display:none}
+.case-details summary::after{content:"";width:.65rem;height:.65rem;border-inline-end:2px solid var(--ice);border-block-end:2px solid var(--ice);transform:rotate(45deg);margin-inline-end:.25rem}
+.case-details[open] summary::after{transform:rotate(225deg)}
+.case-details summary:focus-visible{outline:2px solid var(--ok);outline-offset:-4px}
+.case-details:not([open]) .when-open,.case-details[open] .when-closed{display:none}
+.case-resources{padding:0 clamp(1.25rem,4vw,3rem) 1.6rem}
+.tablist button{min-height:2.75rem}
+@media(max-width:860px){header nav a[href="#projeto"]{display:inline-flex;align-items:center;min-height:2.75rem}}
+@media(max-width:480px){header nav a[href="#projeto"]{display:none}.tablist button{padding-inline:.65rem}}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header>
 <div class="wrap bar">
 <a class="brand" href="#inicio">Maurício Conceição</a>
 <nav aria-label="Navegação principal">
-<a href="#inicio" data-route="home">Início</a><a href="#projetos" data-route="projects">Projetos</a><a href="#contato">Contato</a>
+<a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#projeto">Projetos</a><a class="cta" href="#contato">Falar comigo</a>
 </nav>
 </div>
 </header>
+
 <main id="conteudo">
-<div id="home-view">
-<section class="hero wrap" id="inicio" aria-labelledby="titulo">
-<p class="eyebrow">Operações de TI · NOC / RunOps</p>
-<h1 id="titulo">Maurício<br><span>Conceição</span></h1>
-<p class="intro">Atuo em Operações de TI com monitoramento, gestão de incidentes e automação de rotinas. Tenho experiência com malhas batch em Control‑M e IBM Workload Scheduler, acompanhando serviços de produção e a comunicação operacional.</p>
-<div class="actions">
-<a class="button" href="#projetos">Ver projetos <span aria-hidden="true">&nbsp;↓</span></a>
-<a class="button secondary" href="https://github.com/maxxbv">GitHub</a>
-<a class="button text" href="https://www.linkedin.com/in/maxbv/">LinkedIn <span aria-hidden="true">↗</span></a>
+<section class="wrap hero" id="inicio" aria-labelledby="titulo">
+<div>
+<h1 id="titulo">Maurício <em>Conceição</em></h1>
+<p class="professional-role">Operações de TI · NOC / RunOps</p>
+<p class="lead">Desenho e mantenho malhas batch em Control‑M e IBM Workload Scheduler e desenvolvo scripts para automatizar rotinas de produção e transferências de arquivos. Também atuo com monitoramento e gestão de incidentes.</p>
+<div class="row">
+<a class="btn" href="#projeto">Ver projetos</a>
+<a class="btn ghost" href="#contato">Falar comigo</a>
+</div>
+</div>
+
+<div class="console" aria-label="Simulação de painel de operações">
+<div class="c-top"><b>Painel de operação</b><span id="clock">--:--:--</span></div>
+<ul class="svc" id="svc">
+<li><div>Malha batch noturna<small>Control-M</small></div><span class="st ok">operando</span></li>
+<li><div>Agendamento de jobs<small>IBM Workload Scheduler</small></div><span class="st ok">operando</span></li>
+<li><div>Monitoramento de rede<small>Consulta à API</small></div><span class="st ok">operando</span></li>
+</ul>
+<pre class="log" id="log" aria-live="polite"><span class="t">--:--</span> Tudo em ordem. Clique em simular para ver como eu conduzo um incidente.</pre>
+<div class="c-foot"><span>Simulação ilustrativa, sem dados reais</span><button class="btn ghost" id="sim" type="button">Simular incidente</button></div>
 </div>
 </section>
-<section class="section wrap" id="perfil" aria-labelledby="perfil-titulo">
-<div class="section-head">
-<h2 id="perfil-titulo">Tecnologia aplicada à operação</h2>
-<p>Monitorar, entender o impacto e automatizar o que torna o trabalho mais simples e previsível.</p>
+
+<section class="section wrap" id="sobre" aria-labelledby="sobre-t">
+<div class="about">
+<div>
+<h2 id="sobre-t">Como eu trabalho</h2>
+<p>Gosto de operação que fica silenciosa porque foi bem pensada. Primeiro entendo o que o serviço entrega para o negócio, depois monitoro o que realmente importa e, quando algo quebra, comunico com clareza o que acontece, quem é afetado e o que vem a seguir.</p>
+<p>Quando uma tarefa se repete, penso em como automatizá-la. É assim que construo meus projetos pessoais, como o OmadaPanel abaixo.</p>
+</div>
+<ul class="principles">
+<li><strong>Monitorar com propósito</strong><span>Alertas que levam a uma ação, não ruído.</span></li>
+<li><strong>Entender o impacto</strong><span>Todo incidente começa pela pergunta: quem sente isso?</span></li>
+<li><strong>Automatizar o repetitivo</strong><span>Menos trabalho manual, mais previsibilidade.</span></li>
+</ul>
 </div>
 </section>
+
+<section class="section wrap" id="servicos" aria-labelledby="serv-t">
+<div class="head"><h2 id="serv-t">No que posso ajudar</h2><p>Quatro frentes em que atuo no dia a dia.</p></div>
+<div class="services">
+<article class="card"><span class="ico" aria-hidden="true">◉</span><div><h3>Monitoramento e NOC</h3><p>Acompanhamento de serviços de produção e leitura rápida do estado da operação.</p></div></article>
+<article class="card"><span class="ico" aria-hidden="true">⚑</span><div><h3>Gestão de incidentes</h3><p>Triagem, comunicação operacional e acompanhamento até a normalização.</p></div></article>
+<article class="card"><span class="ico" aria-hidden="true">⇄</span><div><h3>Arquitetura de processos batch</h3><p>Desenho de fluxos, dependências e agendas em Control‑M e IBM Workload Scheduler.</p></div></article>
+<article class="card"><span class="ico" aria-hidden="true">⚙</span><div><h3>Desenvolvimento de scripts</h3><p>Automação de rotinas de produção e fluxos de transferência de arquivos.</p></div></article>
 </div>
-<section class="section wrap" id="projetos" aria-labelledby="projetos-titulo" hidden>
-<div class="section-head">
-<h2 id="projetos-titulo">O que construí</h2>
+</section>
+
+<section class="section wrap" id="projeto" aria-labelledby="proj-t">
+<div class="head"><h2 id="proj-t">Projeto em destaque</h2><p>Um projeto contado do início ao fim: o problema, como construí e o que já funciona.</p></div>
+<article class="case">
+<div class="case-top">
+<div class="case-copy">
+<h3>OmadaPanel</h3>
+<p>Um painel touchscreen com ESP32 que consulta a Omada OpenAPI e mostra gateways, switches, pontos de acesso e clientes conectados, sem precisar de um computador aberto.</p>
+<ul class="pills" aria-label="Tecnologias"><li>ESP32</li><li>C++</li><li>Arduino</li><li>PlatformIO</li><li>Omada OpenAPI</li></ul>
+
 </div>
-<article class="project" aria-labelledby="omada-titulo">
-<div class="project-overview">
-<div class="project-copy">
-<p class="eyebrow">Sistemas embarcados · ESP32</p>
-<h3 id="omada-titulo">OmadaPanel</h3>
-<p>Um painel touchscreen para acompanhar gateways, switches, pontos de acesso e clientes conectados. O ESP32 consulta a Omada OpenAPI e apresenta as informações em uma tela sempre disponível, sem precisar manter um computador aberto.</p>
-<ul class="pills" aria-label="Tecnologias do projeto"><li>ESP32</li><li>C++</li><li>Arduino</li><li>PlatformIO</li><li>Omada OpenAPI</li></ul>
-<div class="actions">
-<a class="button secondary" href="https://github.com/maxxbv/OmadaPanel">Código no GitHub <span aria-hidden="true">↗</span></a>
-</div>
-</div>
-<div class="concept" role="img" aria-label="Ilustração conceitual do fluxo entre controlador Omada, API, ESP32 e tela touchscreen">
-<p class="concept-label">Ilustração conceitual · sem dados reais de rede</p>
-<div class="flow" aria-hidden="true">
-<div class="flow-node"><strong>Controlador</strong><span>TP-Link Omada</span></div><span class="flow-arrow">→</span><div class="flow-node"><strong>Omada OpenAPI</strong><span>Autenticação e consulta</span></div>
-</div>
-<div class="flow-bottom" aria-hidden="true">
-<div class="flow-node"><strong>ESP32</strong><span>Consulta e organiza dados</span></div><span class="flow-arrow">→</span><div class="flow-node"><strong>Touchscreen</strong><span>Visão local da rede</span></div>
+<div class="diagram" role="img" aria-label="Fluxo: controlador Omada, API, ESP32 e tela touchscreen">
+<p>Ilustração conceitual do fluxo</p>
+<div class="chain" aria-hidden="true">
+<div class="n" style="--i:0"><i>◉</i><div><b>Controlador</b><span>TP-Link Omada</span></div></div>
+<div class="lk" style="--i:0"></div>
+<div class="n" style="--i:1"><i>⇄</i><div><b>Omada OpenAPI</b><span>Autentica e consulta</span></div></div>
+<div class="lk" style="--i:1"></div>
+<div class="n" style="--i:2"><i>⚙</i><div><b>ESP32</b><span>Organiza os dados</span></div></div>
+<div class="lk" style="--i:2"></div>
+<div class="n" style="--i:3"><i>▭</i><div><b>Touchscreen</b><span>Visão local da rede</span></div><div class="mini"><u></u><u></u><u></u><u></u></div></div>
 </div>
 </div>
 </div>
-<details class="project-detail" id="case">
-<summary>Detalhes do projeto</summary>
-<div class="detail-content">
-<p class="eyebrow">Estudo de caso</p>
-<h4 id="case-titulo">Um status de rede, sempre à vista</h4>
-<p class="case-intro">O OmadaPanel nasceu da ideia de consultar informações da rede sem depender de abrir um navegador ou manter um computador ligado. Um painel físico faz sentido para uma bancada, um rack, um laboratório ou um espaço de operação: deixa o estado da infraestrutura visível em um dispositivo dedicado.</p>
-<div class="case-grid">
-<article class="info">
-<h5>Como funciona</h5>
-<p>Na inicialização, o firmware carrega a configuração salva. Com os dados necessários, conecta ao Wi‑Fi, autentica na Omada OpenAPI, seleciona o site do controlador e atualiza os dados de dispositivos e clientes. A interface mostra as informações nas telas do painel.</p>
-</article>
-<article class="info">
-<h5>Configuração inicial e recuperação</h5>
-<p>Se ainda não houver configuração, o dispositivo inicia um ponto de acesso e um portal de configuração para informar a rede Wi‑Fi e os dados da API. A configuração é validada e salva em Preferences/NVS. O ponto de acesso de configuração é desligado no modo normal; há também fluxo de recuperação e redefinição.</p>
-</article>
-<article class="info">
-<h5>Navegação por toque</h5>
-<p>A tela resistiva permite alternar entre visões de resumo, estado da rede, clientes, desempenho, saúde do rack e informações do sistema. A lógica de navegação fica separada das rotinas que consultam o controlador.</p>
-</article>
-<article class="info">
-<h5>O que já funciona</h5>
-<span class="status-label done">Implementado</span>
-<ul>
-<li>Autenticação na Omada OpenAPI, descoberta do site e atualização periódica de dados.</li>
-<li>Visões de gateway, switches, pontos de acesso e clientes conectados.</li>
-<li>Configuração inicial por Wi‑Fi, persistência em NVS e controles de recuperação.</li>
-<li>Build automatizado do firmware com PlatformIO no GitHub Actions.</li>
-</ul>
-</article>
-<article class="info">
-<h5>Decisões técnicas</h5>
-<p>O firmware separa configuração, monitoramento de rede, cliente da API, desenho da tela e telas individuais. Isso mantém detalhes da OpenAPI fora da interface e organiza o projeto para um ESP32 com display de 320 × 240, sem framework pesado.</p>
-</article>
-<article class="info">
-<h5>Próximos passos</h5>
-<span class="status-label planned">Planejado</span>
-<ul>
-<li>Testes no computador para validação e parsing.</li>
-<li>Melhorias nas mensagens de configuração e erro do controlador.</li>
-<li>Atualização OTA com um modelo de segurança definido.</li>
-<li>Mais painéis específicos e melhorias de calibração e interface.</li>
-</ul>
-</article>
+
+<details class="case-details">
+<summary><span class="when-closed">Ver estudo de caso</span><span class="when-open">Recolher estudo de caso</span></summary>
+<div class="tabs">
+<div class="tablist" role="tablist" aria-label="Etapas do estudo de caso">
+<button role="tab" id="t1" aria-controls="p1" aria-selected="true">Contexto</button>
+<button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Arquitetura</button>
+<button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Resultados</button>
 </div>
-<p class="note" style="margin-top:1.4rem">A ilustração acima é conceitual. Não é uma captura do hardware nem representa dados reais de uma rede. Nenhuma foto de dispositivo foi usada nesta versão.</p>
-<div class="case-links">
-<a href="https://github.com/maxxbv/OmadaPanel">Abrir código no GitHub ↗</a>
+
+<div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+<h4>Ver a rede exigia abrir um navegador</h4>
+<p>Consultar o estado da infraestrutura dependia de um computador ligado e de acessar o controlador. Faltava algo dedicado, sempre à vista, para uma bancada, um rack, um laboratório ou um espaço de operação.</p>
+</div>
+
+<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+<h4>Do firmware à tela, em partes separadas</h4>
+<div class="grid2">
+<div class="info"><h5>Como funciona</h5><p>Ao iniciar, carrega a configuração salva, conecta ao Wi-Fi, autentica na API, escolhe o site do controlador e atualiza dispositivos e clientes.</p></div>
+<div class="info"><h5>Configuração e recuperação</h5><p>Sem configuração, o dispositivo abre um ponto de acesso com portal para Wi-Fi e dados da API. Tudo é validado e salvo em NVS, com fluxo de recuperação e redefinição.</p></div>
+<div class="info"><h5>Navegação por toque</h5><p>A tela resistiva alterna entre resumo, rede, clientes, desempenho, saúde do rack e sistema.</p></div>
+<div class="info"><h5>Decisões técnicas</h5><p>Configuração, monitoramento, cliente da API e telas ficam em módulos separados, para um display de 320 × 240 e sem framework pesado.</p></div>
+</div>
+</div>
+
+<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+<h4>Um status de rede sempre à vista</h4>
+<div class="grid2">
+<div class="info"><span class="tag done">Implementado</span><ul><li>Autenticação, descoberta do site e atualização periódica.</li><li>Visões de gateway, switches, APs e clientes.</li><li>Configuração por Wi-Fi com persistência em NVS.</li><li>Build do firmware com PlatformIO no GitHub Actions.</li></ul></div>
+<div class="info"><span class="tag plan">Planejado</span><ul><li>Testes no computador para validação e parsing.</li><li>Mensagens de erro mais claras.</li><li>Atualização OTA com modelo de segurança definido.</li><li>Mais painéis e melhorias de calibração.</li></ul></div>
+</div>
+<div class="row" style="margin-top:1.4rem">
 <a href="https://github.com/maxxbv/OmadaPanel/blob/main/ARCHITECTURE.md">Ler arquitetura ↗</a>
-<a href="https://github.com/maxxbv/OmadaPanel/blob/main/ROADMAP.md">Consultar roadmap ↗</a>
+<a href="https://github.com/maxxbv/OmadaPanel/blob/main/ROADMAP.md">Ver roadmap ↗</a>
 </div>
 </div>
+</div>
+<div class="case-resources"><a href="https://github.com/maxxbv/OmadaPanel">Código no GitHub ↗</a></div>
 </details>
 </article>
 </section>
-</main>
-<footer id="contato">
-<div class="wrap foot">
-<p>São Paulo, SP · Maurício Conceição</p>
-<nav aria-label="Links de contato"><a href="https://github.com/maxxbv">GitHub</a><a href="https://www.linkedin.com/in/maxbv/">LinkedIn</a><a href="#inicio">Voltar ao topo ↑</a></nav>
-</div>
-</footer>
-<script>
-const homeView = document.querySelector('#home-view');
-const projectsView = document.querySelector('#projetos');
-const caseDetails = document.querySelector('#case');
 
-function showView() {
-  const hash = window.location.hash;
-  const projectsActive = hash === '#projetos' || hash === '#case';
-  homeView.hidden = projectsActive;
-  projectsView.hidden = !projectsActive;
-  if (hash === '#case') caseDetails.open = true;
-  for (const link of document.querySelectorAll('[data-route]')) {
-    const active = (link.dataset.route === 'projects') === projectsActive;
-    if (active) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
+<section class="section wrap" id="contato" aria-labelledby="cont-t">
+<div class="contact">
+<h2 id="cont-t">Tem uma operação para organizar?</h2>
+<p>Me conte o que você precisa: monitoramento, incidentes, batch ou automação. Respondo com os próximos passos.</p>
+<div class="row">
+<a class="btn" href="https://www.linkedin.com/in/maxbv/">LinkedIn ↗</a>
+<a class="btn ghost" href="https://github.com/maxxbv">GitHub ↗</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><p>São Paulo, SP · Maurício Conceição</p><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+
+<script>
+// Fundo: pacotes de luz viajando pelas linhas da grade
+(()=>{
+  const cv=document.getElementById('bg'),g=cv.getContext('2d'),S=56,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let W,H,D,L=[],raf,last=0;
+  const rnd=(a,b)=>a+Math.random()*(b-a),cols=['140,200,255','91,227,168'];
+  function spawn(init){
+    const h=Math.random()<.6,col=cols[Math.random()<.65?0:1];
+    const line=Math.floor(rnd(1,(h?H:W)/S))*S+.5,len=rnd(90,260);
+    return{h,line,len,col,sp:rnd(.4,1.1)*(Math.random()<.5?1:-1),p:init?rnd(-len,(h?W:H)):null,turn:Math.random()<.25}
   }
-  if (hash === '#contato' || hash === '#case') document.querySelector(hash).scrollIntoView();
-  else window.scrollTo(0, 0);
-}
-window.addEventListener('hashchange', showView);
-showView();
+  function size(){
+    D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);
+    L=Array.from({length:Math.round(Math.min(10,W*H/110000))},()=>spawn(true));
+    L.forEach(s=>{if(s.p===null)s.p=0});
+    if(reduce)draw(0);
+  }
+  function draw(dt){
+    g.clearRect(0,0,W,H);
+    for(const s of L){
+      const max=s.h?W:H;
+      if(!reduce)s.p+=s.sp*dt*.06*16;
+      if((s.sp>0&&s.p-s.len>max)||(s.sp<0&&s.p+s.len<0)){Object.assign(s,spawn(false),{p:s.sp>0?-s.len:max+s.len})}
+      const d=Math.sign(s.sp),hd=s.p,tl=s.p-d*s.len;
+      const x1=s.h?tl:s.line,y1=s.h?s.line:tl,x2=s.h?hd:s.line,y2=s.h?s.line:hd;
+      const gr=g.createLinearGradient(x1,y1,x2,y2);
+      gr.addColorStop(0,'rgba('+s.col+',0)');gr.addColorStop(1,'rgba('+s.col+',.5)');
+      g.strokeStyle=gr;g.lineWidth=1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+      g.fillStyle='rgba('+s.col+',1)';g.shadowColor='rgba('+s.col+',1)';g.shadowBlur=5;
+      g.beginPath();g.arc(x2,y2,1.4,0,6.283);g.fill();g.shadowBlur=0;
+    }
+  }
+  function loop(t){draw(Math.min(t-last,50)||16);last=t;raf=requestAnimationFrame(loop)}
+  addEventListener('resize',size);size();
+  if(!reduce){raf=requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden){last=performance.now();raf=requestAnimationFrame(loop)}})}
+})();
+
+// Relógio
+const clock=document.getElementById('clock');
+const hhmm=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+setInterval(()=>clock.textContent=new Date().toLocaleTimeString('pt-BR'),1000);
+clock.textContent=new Date().toLocaleTimeString('pt-BR');
+
+// Simulação de incidente
+const svc=document.querySelectorAll('#svc li'),log=document.getElementById('log'),btn=document.getElementById('sim');
+let busy=false;
+const set=(el,cls,txt)=>{const s=el.querySelector('.st');s.className='st '+cls;s.textContent=txt};
+const say=(cls,msg)=>{log.insertAdjacentHTML('beforeend','\n<span class="t">'+hhmm(new Date())+'</span> '+(cls?'<span class="'+cls+'">'+msg+'</span>':msg))};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+btn.addEventListener('click',async()=>{
+  if(busy)return;busy=true;btn.disabled=true;log.innerHTML='';
+  const fast=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1,d=ms=>wait(fast?ms:0+ms*0+ms);
+  set(svc[0],'warn','job atrasado');say('w','Detectado: job crítico acima do tempo esperado.');await d(1400);
+  say('','Triagem: qual serviço depende dele e quem é afetado?');await d(1500);
+  say('','Comunicação enviada às áreas impactadas com previsão de retorno.');await d(1600);
+  say('','Causa tratada e job reexecutado.');await d(1400);
+  set(svc[0],'ok','operando');say('g','Normalizado. Registro do incidente concluído.');
+  btn.textContent='Simular de novo';btn.disabled=false;busy=false;
+});
+
+// Abas
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(t){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')pick(tabs[(i+1)%3]);if(e.key==='ArrowLeft')pick(tabs[(i+2)%3])})});
+
+// Link ativo no menu
+const links=[...document.querySelectorAll('nav a[href^="#"]:not(.cta)')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(l=>{const s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s)});
 </script>
 </body>
 </html>
