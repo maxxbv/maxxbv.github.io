@@ -40,7 +40,11 @@ h1 span{color:var(--accent)}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
 .section-head h2{margin:0;font-size:clamp(2.2rem,5vw,3.7rem)}
 .section-head p{max-width:450px;margin:0;color:var(--muted)}
-.project{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(140deg,#142039,#10192a 68%)}
+.project+.project{margin-top:1.5rem}
+.project{overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(140deg,#142039,#10192a 68%)}
+.project-overview{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.project-detail{padding:clamp(1.5rem,4.5vw,3.4rem);border-top:1px solid var(--line)}
+.project-detail>h4{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.12;margin:0 0 1rem;letter-spacing:-.035em}
 .project-copy{padding:clamp(1.5rem,4.5vw,3.4rem)}
 .project h3{font-size:clamp(2.5rem,5vw,4rem);margin:.3rem 0 1rem}
 .project-copy>p:not(.eyebrow){color:var(--muted);max-width:54ch}
@@ -60,7 +64,7 @@ h1 span{color:var(--accent)}
 .case-intro{max-width:760px;color:var(--muted);font-size:1.08rem}
 .case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2rem}
 .info{padding:1.4rem;border:1px solid var(--line);border-radius:.75rem;background:#111a2ecc}
-.info h3{font-size:1.13rem;letter-spacing:-.015em;margin-bottom:.55rem}
+.info h5{margin-top:0;line-height:1.2;font-size:1.13rem;letter-spacing:-.015em;margin-bottom:.55rem}
 .info p{color:var(--muted);margin:0}
 .info ul{padding-left:1.15rem;margin:.7rem 0 0;color:var(--muted)}
 .info li+li{margin-top:.28rem}
@@ -73,7 +77,7 @@ h1 span{color:var(--accent)}
 footer{border-top:1px solid var(--line);color:var(--muted)}
 .foot{min-height:5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0}
 .foot p{margin:0}
-@media(max-width:760px){.wrap{width:min(var(--max),calc(100% - 2rem))}.bar{min-height:4rem}nav{gap:.85rem}nav a{font-size:.85rem}.hero{padding-top:4.3rem}.section-head{display:block}.section-head p{margin-top:.8rem}.project{grid-template-columns:1fr}.concept{min-height:280px}.case-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.wrap{width:min(var(--max),calc(100% - 2rem))}.bar{min-height:4rem}nav{gap:.85rem}nav a{font-size:.85rem}.hero{padding-top:4.3rem}.section-head{display:block}.section-head p{margin-top:.8rem}.project-overview{grid-template-columns:1fr}.concept{min-height:280px}.case-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.bar{align-items:flex-start;flex-direction:column;justify-content:center;gap:.45rem;padding:.72rem 0}.bar nav{width:100%;flex-wrap:wrap;gap:.35rem 1rem}.bar nav a{font-size:.84rem}}
 @media(max-width:420px){.wrap{width:calc(100% - 1.4rem)}.brand{font-size:.9rem}nav{gap:.62rem}nav a{font-size:.79rem}.flow{gap:.4rem}.flow-node{min-height:6rem;padding:.5rem}.flow-node strong{font-size:.88rem}.flow-node span{font-size:.69rem}.flow-arrow{font-size:1rem}.actions .button{width:100%}.foot{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
@@ -85,7 +89,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <div class="wrap bar">
 <a class="brand" href="#inicio">Maurício Conceição</a>
 <nav aria-label="Navegação principal">
-<a href="#perfil">Perfil</a><a href="#omadapanel">OmadaPanel</a><a href="#case">Case</a><a href="#contato">Contato</a>
+<a href="#perfil">Perfil</a><a href="#omadapanel">Projetos</a><a href="#contato">Contato</a>
 </nav>
 </div>
 </header>
@@ -108,10 +112,10 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 </section>
 <section class="section wrap" id="omadapanel" aria-labelledby="projetos-titulo">
 <div class="section-head">
-<h2 id="projetos-titulo">Projeto em destaque</h2>
-<p>Um painel dedicado para consultar o estado de uma rede TP-Link Omada.</p>
+<h2 id="projetos-titulo">Projetos</h2>
 </div>
 <article class="project" aria-labelledby="omada-titulo">
+<div class="project-overview">
 <div class="project-copy">
 <p class="eyebrow">Sistemas embarcados · ESP32</p>
 <h3 id="omada-titulo">OmadaPanel</h3>
@@ -131,27 +135,26 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <div class="flow-node"><strong>ESP32</strong><span>Consulta e organiza dados</span></div><span class="flow-arrow">→</span><div class="flow-node"><strong>Touchscreen</strong><span>Visão local da rede</span></div>
 </div>
 </div>
-</article>
-</section>
-<section class="section wrap" id="case" aria-labelledby="case-titulo">
+</div>
+<section class="project-detail" id="case" aria-labelledby="case-titulo">
 <p class="eyebrow">Estudo de caso</p>
-<h2 id="case-titulo" style="font-size:clamp(2.3rem,6vw,4.4rem);margin:0 0 1rem">Um status de rede, sempre à vista</h2>
+<h4 id="case-titulo">Um status de rede, sempre à vista</h4>
 <p class="case-intro">O OmadaPanel nasceu da ideia de consultar informações da rede sem depender de abrir um navegador ou manter um computador ligado. Um painel físico faz sentido para uma bancada, um rack, um laboratório ou um espaço de operação: deixa o estado da infraestrutura visível em um dispositivo dedicado.</p>
 <div class="case-grid">
 <article class="info">
-<h3>Como funciona</h3>
+<h5>Como funciona</h5>
 <p>Na inicialização, o firmware carrega a configuração salva. Com os dados necessários, conecta ao Wi‑Fi, autentica na Omada OpenAPI, seleciona o site do controlador e atualiza os dados de dispositivos e clientes. A interface mostra as informações nas telas do painel.</p>
 </article>
 <article class="info">
-<h3>Configuração inicial e recuperação</h3>
+<h5>Configuração inicial e recuperação</h5>
 <p>Se ainda não houver configuração, o dispositivo inicia um ponto de acesso e um portal de configuração para informar a rede Wi‑Fi e os dados da API. A configuração é validada e salva em Preferences/NVS. O ponto de acesso de configuração é desligado no modo normal; há também fluxo de recuperação e redefinição.</p>
 </article>
 <article class="info">
-<h3>Navegação por toque</h3>
+<h5>Navegação por toque</h5>
 <p>A tela resistiva permite alternar entre visões de resumo, estado da rede, clientes, desempenho, saúde do rack e informações do sistema. A lógica de navegação fica separada das rotinas que consultam o controlador.</p>
 </article>
 <article class="info">
-<h3>O que já funciona</h3>
+<h5>O que já funciona</h5>
 <span class="status-label done">Implementado</span>
 <ul>
 <li>Autenticação na Omada OpenAPI, descoberta do site e atualização periódica de dados.</li>
@@ -161,11 +164,11 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 </ul>
 </article>
 <article class="info">
-<h3>Decisões técnicas</h3>
+<h5>Decisões técnicas</h5>
 <p>O firmware separa configuração, monitoramento de rede, cliente da API, desenho da tela e telas individuais. Isso mantém detalhes da OpenAPI fora da interface e organiza o projeto para um ESP32 com display de 320 × 240, sem framework pesado.</p>
 </article>
 <article class="info">
-<h3>Próximos passos</h3>
+<h5>Próximos passos</h5>
 <span class="status-label planned">Planejado</span>
 <ul>
 <li>Testes no computador para validação e parsing.</li>
@@ -181,6 +184,8 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <a href="https://github.com/maxxbv/OmadaPanel/blob/main/ARCHITECTURE.md">Ler arquitetura ↗</a>
 <a href="https://github.com/maxxbv/OmadaPanel/blob/main/ROADMAP.md">Consultar roadmap ↗</a>
 </div>
+</section>
+</article>
 </section>
 </main>
 <footer id="contato">
