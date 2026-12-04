@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfólio de Maurício Conceição. Operações de TI, monitoramento e automação.">
+<title>Maurício Conceição | Operações de TI</title>
+<style>
+:root{color-scheme:dark;--bg:#101319;--panel:#191f29;--line:#333e50;--ink:#f4f6fa;--muted:#abb7c9;--accent:#88bfff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.27em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.wrap{width:min(1080px,calc(100% - 2.5rem));margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,nav,.actions,.tags,.foot{display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center}
+.bar,.foot{justify-content:space-between;padding:1.15rem 0}
+.bar a{text-decoration:none}
+.brand{font-weight:750;color:var(--ink)}
+.hero{padding:clamp(4rem,10vw,8rem) 0 4rem;border-bottom:1px solid var(--line)}
+.kicker{font:600 .78rem/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.05;letter-spacing:-.045em}
+h1{font-size:clamp(3rem,9vw,7rem);margin:.6rem 0 1.15rem}
+h2{font-size:clamp(2.1rem,5vw,3.5rem);margin-bottom:1.6rem}
+h3{font-size:clamp(2rem,4vw,3.1rem);margin:.55rem 0 1rem}
+.lead,.copy p,footer{color:var(--muted)}
+.lead{max-width:55ch;font-size:1.16rem}
+.actions{margin-top:1.5rem}
+.button{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#0d1929;padding:.58rem .95rem;border-radius:.35rem;text-decoration:none;font-weight:700}
+.button:hover{background:#b5d8ff}
+section.projects{padding:3.5rem 0}
+.card{display:grid;grid-template-columns:1.2fr 1fr;border:1px solid var(--line);border-radius:.75rem;overflow:hidden;background:var(--panel)}
+.visual{display:grid;place-items:center;margin:0;padding:clamp(1rem,4vw,3rem);background:radial-gradient(ellipse at 50% 40%,#244168,#111923 75%);min-width:0}
+.device{width:min(100%,370px);padding:.8rem;border:1px solid #506784;background:#0c111a;border-radius:.85rem;box-shadow:0 15px 35px #06090f99}
+.screen{border:1px solid #334564;border-radius:.35rem;background:#111d2f;padding:.85rem}
+.screen-title{display:flex;justify-content:space-between;gap:.5rem;color:#dceaff;font:700 .88rem ui-monospace,monospace;margin-bottom:.75rem}
+.screen-title span{color:#80e0bf;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.tiles div{background:#1c2b43;border-radius:.2rem;padding:.45rem;color:#bed2ef;font-size:.7rem}
+.tiles strong{display:block;color:#f4f7ff;font-size:1.1rem}
+figcaption{align-self:start;color:#b5c7e0;font-size:.76rem;margin-top:.85rem;text-align:center}
+.copy{padding:clamp(1.3rem,4vw,2.5rem)}
+.tags{padding:0;margin:1rem 0 0;list-style:none;gap:.45rem}
+.tags li{padding:.15rem .55rem;border:1px solid var(--line);border-radius:.25rem;font-size:.82rem}
+footer{border-top:1px solid var(--line)}
+@media(max-width:760px){.card{grid-template-columns:1fr}.visual{padding:2rem 1rem 1rem}.bar,nav{gap:.8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="topo"><div class="wrap bar">
+<a class="brand" href="#topo">Maurício Conceição</a>
+<nav aria-label="Navegação principal"><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="sobre" aria-labelledby="nome">
+<p class="kicker">Operações de TI · NOC / RunOps</p>
+<h1 id="nome">Maurício<br>Conceição</h1>
+<p class="lead">Trabalho com monitoramento, resposta a incidentes e automação de rotinas de produção. Minha experiência inclui gestão de malhas batch com Control‑M e IBM Workload Scheduler, além de comunicação operacional.</p>
+<div class="actions"><a class="button" href="#projetos">Ver projetos ↓</a><a href="https://www.linkedin.com/in/maxbv/">LinkedIn</a></div>
+</section>
+<section class="projects" id="projetos" aria-labelledby="projetos-titulo">
+<h2 id="projetos-titulo">Projetos</h2>
+<article class="card" aria-labelledby="omada">
+<figure class="visual">
+<div class="device" aria-hidden="true"><div class="screen">
+<div class="screen-title">OmadaPanel <span>● Online</span></div>
+<div class="tiles"><div>Gateway<strong>1</strong></div><div>Switches<strong>2</strong></div><div>Access points<strong>3</strong></div><div>Clientes<strong>24</strong></div></div>
+</div></div>
+<figcaption>Ilustração do painel com dados de exemplo</figcaption>
+</figure>
+<div class="copy">
+<p class="kicker">Monitoramento de redes</p>
+<h3 id="omada">OmadaPanel</h3>
+<p>Painel touchscreen em ESP32 para acompanhar uma rede TP-Link Omada sem depender de um computador aberto. O dispositivo consulta a OpenAPI do controlador e exibe gateways, switches, pontos de acesso e clientes conectados.</p>
+<ul class="tags" aria-label="Tecnologias"><li>ESP32</li><li>C++</li><li>PlatformIO</li><li>Omada OpenAPI</li></ul>
+<div class="actions"><a class="button" href="https://github.com/maxxbv/OmadaPanel">Ver código ↗</a><a href="https://github.com/maxxbv/OmadaPanel/blob/main/ARCHITECTURE.md">Arquitetura ↗</a></div>
+</div>
+</article>
+</section>
+</main>
+<footer id="contato"><div class="wrap foot"><span>São Paulo, SP</span><nav aria-label="Contato"><a href="https://github.com/maxxbv">GitHub</a><a href="https://www.linkedin.com/in/maxbv/">LinkedIn</a></nav></div></footer>
+</body>
+</html>
